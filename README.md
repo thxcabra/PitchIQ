@@ -13,9 +13,6 @@ Search, profile, and compare players, or just ask in plain English.
 
 </div>
 
-> Originally built as a solution to a full-stack take-home challenge
-> (SoccerSolver, *Conversational Analytics*).
-
 ---
 
 ## Why PitchIQ
