@@ -1,6 +1,6 @@
 <div align="center">
 
-# ⚽ PitchIQ
+# PitchIQ
 
 **Conversational football analytics for the 2025-26 European season.**
 Search, profile, and compare players, or just ask in plain English.
@@ -12,9 +12,6 @@ Search, profile, and compare players, or just ask in plain English.
 <img src="assets/screenshots/search.png" alt="PitchIQ search" width="820">
 
 </div>
-
-> Originally built as a solution to a full-stack take-home challenge
-> (SoccerSolver, *Conversational Analytics*).
 
 ---
 

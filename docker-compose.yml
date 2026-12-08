@@ -5,7 +5,7 @@ services:
   backend:
     build: ./backend
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     environment:
       # Swap the LLM with zero code changes. Leave GEMINI_API_KEY empty to run the
       # deterministic rule-based NLU (fully functional, zero cost).
@@ -22,6 +22,6 @@ services:
   frontend:
     build: ./frontend
     ports:
-      - "5173:80"
+      - "127.0.0.1:5173:80"
     depends_on:
       - backend

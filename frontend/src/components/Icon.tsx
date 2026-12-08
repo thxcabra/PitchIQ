@@ -1,7 +1,7 @@
 // Thin wrapper over Phosphor icons, keyed by a stable `name` so call sites stay decoupled.
 import {
-  MagnifyingGlass, Scales, ChatCircleDots, Lightning, CaretRight, ArrowRight,
-  Warning, Question, Trophy, Cpu, Sparkle, Globe, PaperPlaneRight, SoccerBall,
+  MagnifyingGlass, Scales, ChatCircleDots, CaretRight, ArrowRight,
+  Warning, Question, Trophy, Cpu, Globe, PaperPlaneRight, SoccerBall,
   Target, Info, type IconProps as PhosphorProps, type Icon as PhosphorIcon,
 } from "@phosphor-icons/react";
 
@@ -10,14 +10,12 @@ const MAP = {
   radar: Target,
   scale: Scales,
   chat: ChatCircleDots,
-  bolt: Lightning,
   chevronRight: CaretRight,
   arrowRight: ArrowRight,
   alert: Warning,
   help: Question,
   trophy: Trophy,
   cpu: Cpu,
-  sparkle: Sparkle,
   globe: Globe,
   send: PaperPlaneRight,
   ball: SoccerBall,

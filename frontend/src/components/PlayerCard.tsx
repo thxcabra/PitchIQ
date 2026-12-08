@@ -4,23 +4,13 @@ import { money } from "../lib/format";
 import Icon from "./Icon";
 import Avatar, { Logo } from "./Avatar";
 
-const POS: Record<string, { chip: string; bar: string }> = {
-  Forward: { chip: "bg-rose-500/15 text-rose-300", bar: "bg-rose-400" },
-  Midfielder: { chip: "bg-emerald-500/15 text-emerald-300", bar: "bg-emerald-400" },
-  Defender: { chip: "bg-sky-500/15 text-sky-300", bar: "bg-sky-400" },
-  Goalkeeper: { chip: "bg-amber-500/15 text-amber-300", bar: "bg-amber-400" },
-};
-
 export default function PlayerCard({ p }: { p: PlayerSummary }) {
-  const pos = POS[p.position] ?? { chip: "bg-pitch-line2/50 text-pitch-sub", bar: "bg-pitch-muted" };
   return (
     <Link
       to={`/player/${p.player_id}`}
-      className="group relative card p-4 pl-5 flex flex-col gap-2 overflow-hidden
-                 transition-all duration-200 hover:-translate-y-0.5 hover:border-pitch-accent/50
-                 hover:shadow-lift active:translate-y-0 active:scale-[0.99]"
+      className="group relative card p-4 flex flex-col gap-2 overflow-hidden
+                 transition-colors hover:border-pitch-accent hover:bg-pitch-card2"
     >
-      <span className={`absolute left-0 top-0 h-full w-1 ${pos.bar} opacity-60 group-hover:opacity-100 transition-opacity`} />
       <div className="flex items-start gap-3">
         <Avatar src={p.photo} name={p.name} size={44} />
         <div className="min-w-0 flex-1">
@@ -28,7 +18,7 @@ export default function PlayerCard({ p }: { p: PlayerSummary }) {
             <div className="font-semibold text-white truncate group-hover:text-pitch-accent transition-colors">
               {p.name}
             </div>
-            <span className={`chip ${pos.chip} shrink-0`}>{p.role}</span>
+            <span className="shrink-0 text-xs text-pitch-sub">{p.role}</span>
           </div>
           <div className="flex items-center gap-1.5 text-sm text-pitch-sub truncate">
             <Logo src={p.club_logo} size={15} /> {p.club}

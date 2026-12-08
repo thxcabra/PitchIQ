@@ -36,6 +36,12 @@ def test_lookup_query():
     assert sq.filters.competition == "LaLiga"
 
 
+def test_goalkeepers_are_not_ranked_by_goals():
+    sq = rule_based.interpret("melhores goleiros")
+    assert sq.intent == "ambiguous"
+    assert sq.metric is None
+
+
 def test_ambiguous_best_player():
     sq = rule_based.interpret("Who is the best player")
     assert sq.intent == "ambiguous"

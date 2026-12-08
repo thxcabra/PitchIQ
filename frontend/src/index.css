@@ -1,5 +1,4 @@
-@import "@fontsource-variable/geist";
-@import "@fontsource-variable/geist-mono";
+@import "@fontsource-variable/archivo/wdth.css";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -8,17 +7,10 @@
   html { color-scheme: dark; }
   body {
     @apply bg-pitch-bg text-pitch-text antialiased;
-    background-image:
-      radial-gradient(1200px 600px at 80% -10%, rgba(52, 211, 153, 0.06), transparent 60%),
-      radial-gradient(1000px 500px at 0% 0%, rgba(56, 189, 248, 0.05), transparent 55%);
-    background-attachment: fixed;
-    font-feature-settings: "cv11", "ss01";
   }
   /* tabular figures for all data — prevents number jitter in tables/tiles */
   .tnum { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
-  /* monospaced figures for data-heavy numbers (Geist Mono) — technical dashboard feel */
   .num {
-    font-family: "Geist Mono Variable", ui-monospace, monospace;
     font-variant-numeric: tabular-nums;
     letter-spacing: -0.01em;
   }
@@ -30,13 +22,16 @@
   }
 
   ::-webkit-scrollbar { width: 10px; height: 10px; }
-  ::-webkit-scrollbar-thumb { background: #232c40; border-radius: 8px; border: 2px solid transparent; background-clip: padding-box; }
-  ::-webkit-scrollbar-thumb:hover { background: #2c374f; background-clip: padding-box; }
+  ::-webkit-scrollbar-thumb { background: #24583d; border-radius: 8px; border: 2px solid transparent; background-clip: padding-box; }
+  ::-webkit-scrollbar-thumb:hover { background: #3a7253; background-clip: padding-box; }
 }
 
 @layer components {
+  /* Wide, heavy Archivo: names and scores. */
+  .display { font-weight: 850; font-stretch: 118%; letter-spacing: -0.02em; line-height: 1; }
+
   .card {
-    @apply bg-pitch-card border border-pitch-line rounded-xl shadow-card;
+    @apply bg-pitch-card border border-pitch-line rounded-lg;
   }
   .btn {
     @apply inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-pitch-line
@@ -48,7 +43,7 @@
     @apply text-pitch-accent border-pitch-accent/40 bg-pitch-accent/10 hover:bg-pitch-accent/20;
   }
   .chip {
-    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold tracking-wide;
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold;
   }
   .input {
     @apply w-full bg-pitch-bg2 border border-pitch-line rounded-lg px-3.5 py-2.5 text-pitch-text

@@ -27,7 +27,7 @@ export default function ComparePage() {
 
   return (
     <div className="space-y-6 animate-fade-up">
-      <h1 className="text-2xl font-bold text-white tracking-tight">Head-to-head comparison</h1>
+      <h1 className="display text-4xl sm:text-5xl text-white">Head-to-head comparison</h1>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
         <PlayerPicker label="Player A" selected={a} onSelect={setA} />
         <PlayerPicker label="Player B" selected={b} onSelect={setB} />

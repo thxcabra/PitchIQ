@@ -14,6 +14,7 @@ import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 
 _TTL_SECONDS = 1800  # 30 min
+_MAX_CACHE = 500
 
 
 @dataclass
@@ -36,6 +37,8 @@ class NewsService:
             return hit[1][:limit]
 
         items = self._fetch(query)
+        if len(self._cache) >= _MAX_CACHE:
+            self._cache.clear()
         self._cache[key] = (time.time(), items)
         return items[:limit]
 

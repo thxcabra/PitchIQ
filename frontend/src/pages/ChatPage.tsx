@@ -49,17 +49,13 @@ export default function ChatPage() {
     <div className="max-w-3xl mx-auto flex flex-col" style={{ minHeight: "calc(100vh - 8rem)" }}>
       <div className="flex-1 space-y-4">
         {messages.length === 0 && (
-          <div className="text-center py-10 animate-fade-up">
-            <span className="grid place-items-center w-12 h-12 mx-auto rounded-xl bg-pitch-accent/15
-                             text-pitch-accent ring-1 ring-pitch-accent/25 mb-3">
-              <Icon name="sparkle" size={24} />
-            </span>
-            <h1 className="text-2xl font-bold text-white tracking-tight">Ask PitchIQ</h1>
-            <p className="text-pitch-sub mt-2">Rankings, player profiles, or comparisons — in English or Portuguese.</p>
-            <div className="flex flex-col items-center gap-2 mt-5">
+          <div className="py-10 animate-fade-up">
+            <h1 className="display text-4xl sm:text-5xl text-white">Ask PitchIQ</h1>
+            <p className="text-pitch-sub mt-2">Rankings, player profiles, or comparisons, in English or Portuguese.</p>
+            <div className="flex flex-col items-start gap-2 mt-5">
               {EXAMPLES.map((e) => (
                 <button key={e} className="btn max-w-full text-left hover:border-pitch-accent/50" onClick={() => ask(e)}>
-                  <Icon name="bolt" size={14} className="text-pitch-accent shrink-0" /> {e}
+                  {e}
                 </button>
               ))}
             </div>
@@ -69,8 +65,7 @@ export default function ChatPage() {
         {messages.map((m) =>
           m.role === "user" ? (
             <div key={m.id} className="flex justify-end animate-fade-up">
-              <div className="bg-pitch-accent/15 text-white rounded-2xl rounded-br-md px-4 py-2.5 max-w-[80%]
-                              ring-1 ring-pitch-accent/20">
+              <div className="bg-white text-pitch-bg2 rounded-lg px-4 py-2.5 max-w-[80%]">
                 {m.text}
               </div>
             </div>
@@ -97,7 +92,7 @@ export default function ChatPage() {
                 <span className="w-1.5 h-1.5 rounded-full bg-pitch-accent animate-bounce" style={{ animationDelay: "150ms" }} />
                 <span className="w-1.5 h-1.5 rounded-full bg-pitch-accent animate-bounce" style={{ animationDelay: "300ms" }} />
               </span>
-              PitchIQ is thinking…
+              Looking it up…
             </div>
           </div>
         )}
@@ -105,11 +100,13 @@ export default function ChatPage() {
       </div>
 
       <form
-        className="sticky bottom-0 bg-pitch-bg/90 backdrop-blur py-3 flex gap-2"
+        className="sticky bottom-0 bg-pitch-bg py-3 flex gap-2"
         onSubmit={(e) => { e.preventDefault(); ask(input); }}
       >
         <input
           className="input"
+          aria-label="Question"
+          maxLength={500}
           placeholder="Ask a question…  (e.g. artilheiros da Champions League)"
           value={input}
           onChange={(e) => setInput(e.target.value)}

@@ -23,7 +23,7 @@ export default function ComparisonView({ data }: { data: ComparisonResult }) {
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <Side p={a} color={A_COLOR} align="left" />
         <div className="text-center shrink-0">
-          <div className="text-[11px] uppercase tracking-wider text-pitch-muted">Edge</div>
+          <div className="text-[11px] r text-pitch-muted">Edge</div>
           <div className="font-bold text-white">{winnerName}</div>
           <div className="text-xs text-pitch-muted num">{data.wins.a}-{data.wins.b} metrics</div>
         </div>
@@ -46,7 +46,7 @@ export default function ComparisonView({ data }: { data: ComparisonResult }) {
                 {num(m.b_value)}
               </span>
             </div>
-            <div className="flex items-center gap-1 h-2.5">
+            <div className="flex items-stretch gap-1 h-2.5">
               <div className="flex-1 flex justify-end">
                 <div className="h-full rounded-l-full" style={{
                   width: `${m.a_percentile ?? 0}%`, background: A_COLOR,
@@ -67,7 +67,7 @@ export default function ComparisonView({ data }: { data: ComparisonResult }) {
 
       <div className="card p-4 flex items-center justify-between">
         <MarketSideView name={a.name} value={mkt.a.market_value_eur} pctl={mkt.a.value_percentile} color={A_COLOR} />
-        <div className="text-[11px] uppercase tracking-wider text-pitch-muted">Market value</div>
+        <div className="text-[11px] r text-pitch-muted">Market value</div>
         <MarketSideView name={b.name} value={mkt.b.market_value_eur} pctl={mkt.b.value_percentile} color={B_COLOR} right />
       </div>
     </div>

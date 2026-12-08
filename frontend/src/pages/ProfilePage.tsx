@@ -14,12 +14,7 @@ import { SERIES } from "../lib/colors";
 
 const T_PERCENTILE = "Percentile ranks a player against others in the same position and competition. 100 = best in that group, 50 = the group average. Cards are colour-coded green (elite) to red (low).";
 const T_PER90 = "“/90” means per 90 minutes played, so players with different game time compare fairly. E.g. 0.8 goals /90 is roughly a goal every 112 minutes.";
-const T_XG = "xG (expected goals) is the quality of the chances a player takes, from shot location and type. xA is the same idea for chances created. All figures come from real match data — never estimated by AI.";
-
-const POS_ACCENT: Record<string, string> = {
-  Forward: "text-rose-300", Midfielder: "text-emerald-300",
-  Defender: "text-sky-300", Goalkeeper: "text-amber-300",
-};
+const T_XG = "xG (expected goals) is the quality of the chances a player takes, from shot location and type. xA is the same idea for chances created. All figures come from match data.";
 
 export default function ProfilePage() {
   const { id } = useParams();
@@ -50,13 +45,13 @@ export default function ProfilePage() {
 
   return (
     <div className="space-y-6 animate-fade-up">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-4 min-w-0">
-          <Avatar src={p.photo} name={p.name} size={72} />
+      <div className="flex flex-wrap items-end justify-between gap-4 rounded-lg border-2 border-white/80 p-5 sm:p-8">
+        <div className="flex flex-wrap items-center gap-4 min-w-0">
+          <Avatar src={p.photo} name={p.name} size={96} />
           <div className="min-w-0">
-            <h1 className="text-3xl font-bold text-white tracking-tight truncate">{p.name}</h1>
+            <h1 className="display text-4xl sm:text-6xl text-white break-words">{p.name}</h1>
             <p className="text-pitch-sub mt-0.5 flex items-center gap-1.5 flex-wrap">
-              <span className={`font-medium ${POS_ACCENT[p.position] ?? ""}`}>{p.role}</span>
+              <span className="font-medium text-white">{p.role}</span>
               <span className="text-pitch-muted">·</span>
               {p.club_id ? (
                 <Link to={`/team/${p.club_id}`} className="inline-flex items-center gap-1 hover:text-white transition-colors">
@@ -70,10 +65,10 @@ export default function ProfilePage() {
         <div className="flex items-center gap-3">
           {profile.rating != null && (
             <div className="text-center px-3">
-              <div className="text-3xl font-bold num" style={{ color: percentileColor(profile.rating) }}>
+              <div className="display text-6xl sm:text-8xl num text-pitch-accent">
                 {Math.round(profile.rating)}
               </div>
-              <div className="text-[10px] uppercase tracking-wider text-pitch-muted">rating</div>
+              <div className="text-[10px] r text-pitch-muted">rating</div>
             </div>
           )}
           <Link to={`/compare?a=${p.player_id}`} className="btn btn-accent">
@@ -85,12 +80,12 @@ export default function ProfilePage() {
       {(profile.strengths.length > 0 || profile.weaknesses.length > 0) && (
         <div className="flex flex-wrap gap-2">
           {profile.strengths.map((s) => (
-            <span key={s.label} className="chip bg-emerald-500/15 text-emerald-300">
-              <Icon name="bolt" size={12} /> {s.label} · {pct(s.percentile)}
+            <span key={s.label} className="chip bg-white text-pitch-bg2">
+              {s.label} · {pct(s.percentile)}
             </span>
           ))}
           {profile.weaknesses.map((w) => (
-            <span key={w.label} className="chip bg-rose-500/12 text-rose-300/90">
+            <span key={w.label} className="chip border border-white/50 text-white">
               {w.label} · {pct(w.percentile)}
             </span>
           ))}
@@ -109,7 +104,7 @@ export default function ProfilePage() {
           <span className="text-pitch-muted text-sm font-normal"> · 2025-26 · all competitions</span>
           <InfoTip text="Raw season totals summed across every competition this player featured in (league, cups, continental, internationals). xG/Shots/Key passes are available for the Big-5 leagues only." />
         </h2>
-        <div className="grid grid-cols-4 sm:grid-cols-8 gap-y-4 gap-x-2">
+        <div className="grid grid-cols-3 sm:grid-cols-8 gap-y-4 gap-x-2">
           {profile.totals.map((t) => (
             <div key={t.key} className="text-center border-l border-pitch-line first:border-l-0 sm:border-l">
               <div className="text-2xl font-bold text-white num">
@@ -117,7 +112,7 @@ export default function ProfilePage() {
                   : t.key === "xg" || t.key === "xa" ? num(t.value, 1)
                   : Math.round(t.value).toLocaleString("en-US")}
               </div>
-              <div className="text-[11px] uppercase tracking-wide text-pitch-muted mt-0.5">{t.label}</div>
+              <div className="text-[11px] text-pitch-muted mt-0.5">{t.label}</div>
             </div>
           ))}
         </div>
@@ -157,10 +152,10 @@ export default function ProfilePage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 [&>*]:min-w-0">
         <div className="card p-4">
           <h2 className="font-semibold text-white mb-1 flex items-center gap-2">
-            <Icon name="radar" size={16} className="text-pitch-accent" /> Performance radar
+            Performance radar
             <InfoTip text={T_PERCENTILE} />
           </h2>
           <p className="text-xs text-pitch-muted mb-2">
@@ -171,7 +166,7 @@ export default function ProfilePage() {
 
         <div className="card p-4">
           <h2 className="font-semibold text-white mb-1 flex items-center gap-1.5">
-            Contextualised metrics <InfoTip text={T_PERCENTILE} />
+            Compared with the group <InfoTip text={T_PERCENTILE} />
           </h2>
           <p className="text-xs text-pitch-muted mb-3">
             value <span className="text-pitch-sub">·90</span> vs cohort average · percentile
@@ -196,8 +191,8 @@ export default function ProfilePage() {
             ))}
           </div>
           <div className="mt-4 pt-3 border-t border-pitch-line text-xs text-pitch-muted leading-relaxed space-y-1">
-            <p><b className="text-pitch-sub">/90</b> — {T_PER90}</p>
-            <p><b className="text-pitch-sub">xG / xA</b> — {T_XG}</p>
+            <p><b className="text-pitch-sub">/90</b>: {T_PER90}</p>
+            <p><b className="text-pitch-sub">xG / xA</b>: {T_XG}</p>
           </div>
         </div>
       </div>

@@ -6,6 +6,7 @@ Big-5 league rows (Understat). `resolve_metric` maps free text (EN + PT) to a me
 """
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
@@ -91,6 +92,8 @@ def resolve_metric(text: str) -> str | None:
     best: tuple[int, str] | None = None
     for m in METRICS.values():
         for alias in (m.label.lower(), *m.aliases):
-            if alias in t and (best is None or len(alias) > best[0]):
+            # whole words only: "gol" must not match inside "goleiros"
+            hit = re.search(rf"(?<!\w){re.escape(alias)}(?!\w)", t)
+            if hit and (best is None or len(alias) > best[0]):
                 best = (len(alias), m.key)
     return best[1] if best else None

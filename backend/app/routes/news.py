@@ -29,6 +29,6 @@ def _news() -> NewsService:
 
 
 @router.get("/news", response_model=NewsResponse)
-def news(q: str = Query(..., min_length=1), limit: int = Query(6, ge=1, le=12)) -> NewsResponse:
+def news(q: str = Query(..., min_length=1, max_length=120), limit: int = Query(6, ge=1, le=12)) -> NewsResponse:
     items = _news().search(q, limit=limit)
     return NewsResponse(query=q, articles=[NewsArticle(**vars(i)) for i in items])

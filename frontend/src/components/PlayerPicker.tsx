@@ -29,7 +29,7 @@ export default function PlayerPicker({
     return (
       <div className="card p-4 flex items-center justify-between">
         <div>
-          <div className="text-xs uppercase tracking-wide text-pitch-muted">{label}</div>
+          <div className="text-xs text-pitch-muted">{label}</div>
           <div className="font-semibold text-white">{selected.name}</div>
           <div className="text-sm text-pitch-sub">
             {selected.role} · {selected.club} · {money(selected.market_value_eur)}
@@ -42,7 +42,7 @@ export default function PlayerPicker({
 
   return (
     <div className="relative">
-      <label className="text-xs uppercase tracking-wide text-pitch-muted">{label}</label>
+      <label className="text-xs text-pitch-muted">{label}</label>
       <input
         className="input mt-1"
         placeholder="Search a player…"

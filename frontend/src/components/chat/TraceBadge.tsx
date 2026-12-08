@@ -17,7 +17,7 @@ export default function TraceBadge({ trace }: { trace: QueryTrace }) {
       >
         <span className={`chip ${trace.provider === "gemini"
           ? "bg-sky-500/15 text-sky-300" : "bg-pitch-line2/50 text-pitch-sub"}`}>
-          <Icon name={trace.provider === "gemini" ? "sparkle" : "cpu"} size={11} />
+          <Icon name="cpu" size={11} />
           {trace.provider === "gemini" ? "LLM" : "rules"}
         </span>
         <span>understood as <b className="text-pitch-sub">{trace.intent}</b></span>

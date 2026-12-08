@@ -29,7 +29,7 @@ export default function CompetitionPage() {
         {comp.flag ? <Logo src={comp.flag} size={44} className="rounded-sm ring-1 ring-pitch-line" />
           : <span className="grid place-items-center w-12 h-12 rounded-lg bg-pitch-accent/15 text-pitch-accent"><Icon name="trophy" size={24} /></span>}
         <div>
-          <h1 className="text-3xl font-bold text-white tracking-tight">{comp.competition}</h1>
+          <h1 className="display text-4xl sm:text-5xl text-white">{comp.competition}</h1>
           <p className="text-pitch-sub mt-0.5">{comp.type} · {comp.country}</p>
         </div>
       </div>

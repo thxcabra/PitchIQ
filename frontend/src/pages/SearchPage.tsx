@@ -25,6 +25,7 @@ export default function SearchPage() {
   const [total, setTotal] = useState(0);
   const [meta, setMeta] = useState<Meta | null>(null);
   const [loading, setLoading] = useState(false);
+  const [failed, setFailed] = useState(false);
   const timer = useRef<number>();
   const nav = useNavigate();
 
@@ -53,33 +54,42 @@ export default function SearchPage() {
       role: position && !isBroad ? position : undefined,
       country, competition, club,
     };
-    if (q.trim().length < 2 && !anyFilter) { setResults([]); setTotal(0); return; }
+    if (q.trim().length < 2 && !anyFilter) { setResults([]); setTotal(0); setLoading(false); setFailed(false); return; }
+    let live = true; // an older, slower answer must not replace a newer one
     timer.current = window.setTimeout(async () => {
       setLoading(true);
       try {
         const r = await api.search(q, filters, 60);
-        setResults(r.results); setTotal(r.total);
-      } finally { setLoading(false); }
+        if (live) { setResults(r.results); setTotal(r.total); setFailed(false); }
+      } catch {
+        if (live) { setResults([]); setTotal(0); setFailed(true); }
+      } finally { if (live) setLoading(false); }
     }, 220);
-    return () => window.clearTimeout(timer.current);
+    return () => { live = false; window.clearTimeout(timer.current); };
   }, [q, position, country, competition, club, anyFilter]);
 
   return (
     <div className="space-y-6">
-      <section className="text-center py-6">
-        <h1 className="text-3xl font-bold text-white">
-          Scout <span className="text-pitch-accent">European</span> football
+      <section className="relative overflow-hidden rounded-lg border-2 border-white/80 p-5 sm:p-10">
+        {/* centre circle and halfway line */}
+        <svg aria-hidden viewBox="0 0 200 200" className="pointer-events-none absolute right-[-9rem] top-1/2 hidden h-[150%] -translate-y-1/2 text-white/25 md:block" fill="none" stroke="currentColor" strokeWidth="1">
+          <circle cx="100" cy="100" r="60" /><path d="M100 0v200" /><circle cx="100" cy="100" r="1.5" fill="currentColor" />
+        </svg>
+        <div className="relative">
+        <h1 className="display text-white text-4xl sm:text-6xl max-w-2xl">
+          European football, player by player
         </h1>
         <p className="text-pitch-sub mt-2">
           {meta
             ? `${meta.player_count.toLocaleString("en-US")} players · ${meta.competitions.length} competitions · ${meta.season}`
             : "Loading…"}
         </p>
-        <div className="max-w-xl mx-auto mt-5 relative">
+        <div className="max-w-xl mt-6 relative">
           <Icon name="search" size={18}
                 className="absolute left-3.5 top-1/2 -translate-y-1/2 text-pitch-muted pointer-events-none" />
           <input
             autoFocus
+            aria-label="Search a player"
             className="input text-lg pl-11"
             placeholder="Search a player… (e.g. Haaland, Mbappé, Lautaro)"
             value={q}
@@ -88,8 +98,8 @@ export default function SearchPage() {
         </div>
 
         {/* filter by position / country → competition / club */}
-        <div className="max-w-3xl mx-auto mt-3 flex flex-wrap gap-2 justify-center">
-          <select className="input max-w-[12rem]" value={position} onChange={(e) => setPosition(e.target.value)}>
+        <div className="max-w-2xl mt-3 flex flex-wrap gap-2">
+          <select aria-label="Position" className="input max-w-[12rem]" value={position} onChange={(e) => setPosition(e.target.value)}>
             <option value="">Any position</option>
             {(meta?.role_groups ?? BROAD.map((p) => ({ position: p, roles: [] }))).map((g) => (
               <optgroup key={g.position} label={g.position}>
@@ -98,15 +108,15 @@ export default function SearchPage() {
               </optgroup>
             ))}
           </select>
-          <select className="input max-w-[11rem]" value={country} onChange={(e) => setCountry(e.target.value)}>
+          <select aria-label="Country" className="input max-w-[11rem]" value={country} onChange={(e) => setCountry(e.target.value)}>
             <option value="">Any country</option>
             {meta?.countries.map((c) => <option key={c} value={c}>{c}</option>)}
           </select>
-          <select className="input max-w-[15rem]" value={competition} onChange={(e) => setCompetition(e.target.value)}>
+          <select aria-label="Competition" className="input max-w-[15rem]" value={competition} onChange={(e) => setCompetition(e.target.value)}>
             <option value="">{country ? `All ${country} competitions` : "Any competition"}</option>
             {competitions.map((c) => <option key={c} value={c}>{c}</option>)}
           </select>
-          <input className="input max-w-[11rem]" placeholder="Club filter…" value={club}
+          <input className="input max-w-[11rem]" aria-label="Club" placeholder="Club filter…" value={club}
                  onChange={(e) => setClub(e.target.value)} />
           {anyFilter && (
             <button className="btn" onClick={() => { setPosition(""); setCountry(""); setCompetition(""); setClub(""); }}>
@@ -118,13 +128,14 @@ export default function SearchPage() {
         <button className="btn mt-4" onClick={() => nav("/chat")}>
           <Icon name="chat" size={16} /> Or just ask a question <Icon name="arrowRight" size={15} />
         </button>
+        </div>
       </section>
 
       {loading && results.length === 0 && <SkeletonGrid />}
 
       {results.length > 0 && (
         <>
-          <p className="text-center text-pitch-muted text-sm">
+          <p className="text-pitch-sub text-sm">
             Showing <span className="text-pitch-sub num">{results.length}</span>
             {total > results.length ? <> of <span className="text-pitch-sub num">{total.toLocaleString("en-US")}</span></> : ""} players
           </p>
@@ -137,7 +148,11 @@ export default function SearchPage() {
         </>
       )}
 
-      {!loading && (q.trim().length >= 2 || anyFilter) && results.length === 0 && (
+      {!loading && failed && (
+        <p role="alert" className="text-center py-12 text-rose-300">Couldn't reach the server. Try again in a moment.</p>
+      )}
+
+      {!loading && !failed && (q.trim().length >= 2 || anyFilter) && results.length === 0 && (
         <div className="text-center py-12 text-pitch-muted">
           <Icon name="search" size={28} className="mx-auto mb-2 opacity-40" />
           <p>No players match those filters.</p>
