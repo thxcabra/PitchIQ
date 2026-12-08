@@ -6,7 +6,6 @@ import Avatar, { Logo } from "../components/Avatar";
 import Icon from "../components/Icon";
 import NewsSection from "../components/NewsSection";
 import Stat from "../components/Stat";
-import { money } from "../lib/format";
 
 export default function CompetitionPage() {
   const { name } = useParams();
@@ -42,9 +41,9 @@ export default function CompetitionPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="card p-4">
-          <h2 className="font-semibold text-white mb-3">Top scorers</h2>
+          <h2 className="font-semibold text-white mb-3">Top scorers <span className="text-pitch-muted text-sm font-normal">· goals</span></h2>
           <div className="space-y-1">
-            {c.top_scorers.map((p, i) => (
+            {c.top_scorers.map(({ player: p, goals }, i) => (
               <Link key={p.player_id} to={`/player/${p.player_id}`}
                     className="flex items-center gap-3 px-2 py-1.5 rounded-lg hover:bg-pitch-card2/60 transition-colors">
                 <span className="text-pitch-muted num w-5 text-right">{i + 1}</span>
@@ -53,7 +52,7 @@ export default function CompetitionPage() {
                   <div className="text-white truncate">{p.name}</div>
                   <div className="text-xs text-pitch-muted flex items-center gap-1"><Logo src={p.club_logo} size={13} /> {p.club}</div>
                 </div>
-                <span className="text-pitch-accent font-semibold num">{money(p.market_value_eur)}</span>
+                <span className="text-pitch-accent font-semibold num">{Math.round(goals)}</span>
               </Link>
             ))}
           </div>

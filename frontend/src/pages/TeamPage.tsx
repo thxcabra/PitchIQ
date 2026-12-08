@@ -28,7 +28,7 @@ export default function TeamPage() {
       <div className="flex items-center gap-4">
         {c.logo ? <Logo src={c.logo} size={64} /> : <Avatar src={null} name={c.name} size={64} />}
         <div className="min-w-0">
-          <h1 className="display text-4xl sm:text-5xl text-white truncate">{c.name}</h1>
+          <h1 className="display text-2xl sm:text-5xl text-white break-words">{c.name}</h1>
           <p className="text-pitch-sub mt-0.5 flex items-center gap-1.5 flex-wrap">
             {c.competition && (
               <Link to={`/competition/${encodeURIComponent(c.competition)}`} className="hover:text-white transition-colors">
@@ -49,7 +49,7 @@ export default function TeamPage() {
       </div>
 
       {c.stadium && (
-        <p className="text-sm text-pitch-muted flex items-center gap-2">
+        <p className="text-sm text-pitch-muted flex flex-wrap items-center gap-x-2 gap-y-1">
           <Icon name="trophy" size={15} /> {c.stadium}
           {c.stadium_seats ? <span className="num">· {c.stadium_seats.toLocaleString("en-US")} seats</span> : null}
           {t.competitions.length > 0 && <span>· {t.competitions.join(" · ")}</span>}

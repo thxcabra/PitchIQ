@@ -21,7 +21,8 @@ class CompetitionService:
             competition_id="", competition=competition, type=rows[0].competition_type,
             country=rows[0].country)
 
-        top_scorers = sorted(rows, key=lambda r: r.metric("goals") or 0, reverse=True)[:top]
+        scorers = [r for r in rows if r.metric("goals")]
+        top_scorers = sorted(scorers, key=lambda r: r.metric("goals"), reverse=True)[:top]
         top_value = sorted(rows, key=lambda r: r.market_value_eur or 0, reverse=True)[:top]
 
         clubs: dict[int, dict] = {}

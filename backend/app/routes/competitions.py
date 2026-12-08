@@ -5,7 +5,7 @@ from fastapi import APIRouter, Depends, HTTPException
 
 from app.deps import Services, get_services
 from app.models.responses import (
-    CompetitionClub, CompetitionInfo, CompetitionProfile, PlayerSummary,
+    CompetitionClub, CompetitionInfo, CompetitionProfile, PlayerSummary, TopScorer,
 )
 
 router = APIRouter(prefix="/competitions", tags=["competitions"])
@@ -24,7 +24,8 @@ def get_competition(name: str, svc: Services = Depends(get_services)) -> Competi
     return CompetitionProfile(
         competition=CompetitionInfo(**p["competition"].model_dump()),
         player_count=p["player_count"], club_count=p["club_count"], total_goals=p["total_goals"],
-        top_scorers=[PlayerSummary.of(r) for r in p["top_scorers"]],
+        top_scorers=[TopScorer(player=PlayerSummary.of(r), goals=r.metric("goals") or 0)
+                     for r in p["top_scorers"]],
         top_value=[PlayerSummary.of(r) for r in p["top_value"]],
         clubs=[CompetitionClub(**c) for c in p["clubs"]],
     )

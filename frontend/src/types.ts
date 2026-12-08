@@ -108,12 +108,17 @@ export interface CompetitionClub {
   goals: number;
 }
 
+export interface TopScorer {
+  player: PlayerSummary;
+  goals: number;
+}
+
 export interface CompetitionProfile {
   competition: CompetitionInfo;
   player_count: number;
   club_count: number;
   total_goals: number;
-  top_scorers: PlayerSummary[];
+  top_scorers: TopScorer[];
   top_value: PlayerSummary[];
   clubs: CompetitionClub[];
 }

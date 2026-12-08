@@ -180,12 +180,17 @@ class CompetitionClub(BaseModel):
     goals: float
 
 
+class TopScorer(BaseModel):
+    player: PlayerSummary
+    goals: float
+
+
 class CompetitionProfile(BaseModel):
     competition: CompetitionInfo
     player_count: int
     club_count: int
     total_goals: float
-    top_scorers: list[PlayerSummary]
+    top_scorers: list[TopScorer]
     top_value: list[PlayerSummary]
     clubs: list[CompetitionClub]
 
